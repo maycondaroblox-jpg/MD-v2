@@ -1,0 +1,91 @@
+--// MD PvP HUB
+--// 🤝 Inspirado para Romelx7
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UIS = game:GetService("UserInputService")
+local Camera = workspace.CurrentCamera
+local LP = Players.LocalPlayer
+local Mouse = LP:GetMouse()
+
+------------------------------------------------
+-- GUI
+------------------------------------------------
+local gui = Instance.new("ScreenGui", LP.PlayerGui)
+gui.Name = "MD_PVP_HUB"
+
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.fromScale(0.38,0.5)
+main.Position = UDim2.fromScale(0.31,0.25)
+main.BackgroundColor3 = Color3.fromRGB(25,25,25)
+main.Active = true
+main.Draggable = true
+
+-- Título
+local title = Instance.new("TextLabel", main)
+title.Size = UDim2.fromScale(1,0.12)
+title.BackgroundTransparency = 1
+title.Text = "MD PvP HUB"
+title.Font = Enum.Font.GothamBold
+title.TextScaled = true
+title.TextColor3 = Color3.fromRGB(255,255,255)
+
+-- Botão fechar
+local close = Instance.new("TextButton", main)
+close.Size = UDim2.fromScale(0.08,0.08)
+close.Position = UDim2.fromScale(0.91,0.02)
+close.Text = "X"
+close.BackgroundColor3 = Color3.fromRGB(200,0,0)
+close.TextColor3 = Color3.new(1,1,1)
+
+close.MouseButton1Click:Connect(function()
+	gui:Destroy()
+end)
+
+-- Botão ocultar
+local hide = Instance.new("TextButton", main)
+hide.Size = UDim2.fromScale(0.08,0.08)
+hide.Position = UDim2.fromScale(0.82,0.02)
+hide.Text = "-"
+hide.BackgroundColor3 = Color3.fromRGB(120,120,120)
+hide.TextColor3 = Color3.new(1,1,1)
+
+hide.MouseButton1Click:Connect(function()
+	main.Visible = false
+end)
+
+-- Tecla para mostrar
+UIS.InputBegan:Connect(function(k,gp)
+	if not gp and k.KeyCode == Enum.KeyCode.RightShift then
+		main.Visible = not main.Visible
+	end
+end)
+
+------------------------------------------------
+-- FUNÇÃO BOTÃO
+------------------------------------------------
+local function button(txt, y)
+	local b = Instance.new("TextButton", main)
+	b.Size = UDim2.fromScale(0.8,0.12)
+	b.Position = UDim2.fromScale(0.1,y)
+	b.Text = txt
+	b.Font = Enum.Font.Gotham
+	b.TextScaled = true
+	b.BackgroundColor3 = Color3.fromRGB(180,0,0)
+	b.TextColor3 = Color3.new(1,1,1)
+	return b
+end
+
+------------------------------------------------
+-- AIMBOT
+------------------------------------------------
+local aimbot = false
+local aimBtn = button("Aimbot (OFF)",0.18)
+
+local function getClosest()
+	local dist, target = math.huge, nil
+	for _,p in pairs(Players:GetPlayers()) do
+		if p ~= LP and p.Character and p.Character:FindFirstChild("Head") then
+			local pos, vis = Camera:WorldToViewportPoint(p.Character.Head.Position)
+			if vis then
+				local mag = (Vector2.new(pos.X,pos
